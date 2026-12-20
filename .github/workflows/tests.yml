@@ -1,0 +1,19 @@
+name: Testes
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  dataset:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install PyYAML
+      - run: python -m pip install --no-deps .
+      - run: choco --help
+      - run: python -m unittest discover -v

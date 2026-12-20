@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "choco-yolo"
+version = "0.1.0"
+license = {file = "LICENSE"}
+description = "Detecção de chocolates com YOLO11 e OpenCV"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["ultralytics>=8.3,<9", "opencv-python>=4.8,<6", "PyYAML>=6,<7"]
+
+[project.scripts]
+choco = "choco_yolo.cli:main"
+
+[tool.setuptools]
+packages = ["choco_yolo"]
